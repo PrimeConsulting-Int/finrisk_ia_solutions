@@ -1,1027 +1,290 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>FinRisk IA Solutions — Prime Consulting International LLC</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinRisk IA Solutions · Prime Consulting</title>
+<meta name="description" content="Inteligencia artificial aplicada a la gestión de riesgos de bancos, cajas, aseguradoras y fondos de pensiones de Latinoamérica. Una línea de Prime Consulting International LLC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#0B1F3A;
-  --navy2:#132847;
-  --navy3:#1C3557;
-  --steel:#2E5580;
-  --ice:#E8F1FA;
-  --ice2:#F4F8FD;
-  --gold:#B8965A;
-  --gold2:#D4AF72;
-  --white:#FFFFFF;
-  --text:#0B1F3A;
-  --muted:#5A718A;
-  --border:#D0DDE9;
-  --accent:#1A7ED4;
-  --accent2:#0E62AA;
-  --red-risk:#C0392B;
-  --ff-display:'Playfair Display',Georgia,serif;
-  --ff-body:'DM Sans',sans-serif;
-  --ff-mono:'DM Mono',monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--ff-body);background:var(--white);color:var(--text);line-height:1.6;font-size:16px}
-
-/* ── TOPBAR ── */
-.topbar{background:var(--navy);color:rgba(255,255,255,.55);font-size:12px;padding:7px 0;letter-spacing:.04em}
-.topbar-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center}
-.topbar a{color:rgba(255,255,255,.55);text-decoration:none}
-.topbar a:hover{color:var(--gold2)}
-.topbar-right{display:flex;gap:1.5rem}
-
-/* ── NAV ── */
-nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 1px 12px rgba(11,31,58,.07)}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:72px}
-.nav-logo{display:flex;flex-direction:column;line-height:1}
-.nav-logo-main{font-family:var(--ff-display);font-size:18px;font-weight:600;color:var(--navy);letter-spacing:-.2px}
-.nav-logo-sub{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-top:2px}
-.nav-logo-badge{display:inline-flex;align-items:center;gap:5px;margin-top:5px;background:var(--navy);color:var(--gold2);font-size:10px;font-weight:500;padding:2px 8px;border-radius:3px;letter-spacing:.06em}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{font-size:13.5px;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:.01em;transition:color .2s}
-.nav-links a:hover{color:var(--navy)}
-.nav-cta{background:var(--navy);color:var(--white);padding:.55rem 1.4rem;border-radius:4px;font-size:13px;font-weight:500;cursor:pointer;border:none;letter-spacing:.02em;transition:background .2s}
-.nav-cta:hover{background:var(--steel)}
-.lang-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.4rem .85rem;border-radius:4px;font-size:12px;cursor:pointer;font-weight:500;letter-spacing:.04em;transition:all .2s;margin-right:.75rem}
-.lang-btn:hover{border-color:var(--navy);color:var(--navy)}
-
-/* ── HERO ── */
-.hero{background:var(--navy);color:var(--white);position:relative;overflow:hidden;min-height:92vh;display:flex;align-items:center}
-.hero-bg-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%, rgba(26,126,212,.12) 0%, transparent 60%),radial-gradient(circle at 80% 20%, rgba(184,150,90,.08) 0%, transparent 50%);pointer-events:none}
-.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
-.hero-inner{max-width:1200px;margin:0 auto;padding:5rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(184,150,90,.15);border:1px solid rgba(184,150,90,.3);color:var(--gold2);font-size:11px;font-weight:500;padding:5px 14px;border-radius:3px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.75rem;max-width:100%;position:relative;z-index:2}
-.hero-eyebrow .eyebrow-text{white-space:normal;line-height:1.45;width:auto;height:auto;background:transparent;border-radius:0}
-.hero-eyebrow > span:first-child{width:5px;height:5px;border-radius:50%;background:var(--gold2);flex:0 0 5px}
-.hero h1{font-family:var(--ff-display);font-size:clamp(2.4rem,4vw,3.2rem);font-weight:500;line-height:1.18;letter-spacing:-.5px;margin-bottom:1.25rem}
-.hero h1 em{font-style:normal;color:var(--gold2)}
-.hero-sub{font-size:16px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:2rem;max-width:480px;font-weight:300}
-.hero-tagline{font-family:var(--ff-mono);font-size:12px;color:rgba(255,255,255,.35);letter-spacing:.08em;border-top:1px solid rgba(255,255,255,.08);padding-top:1.25rem;margin-bottom:2rem}
-.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
-.btn-primary{background:var(--gold);color:var(--navy);padding:.75rem 1.75rem;border-radius:4px;font-weight:500;font-size:14px;cursor:pointer;border:none;letter-spacing:.02em;transition:background .2s}
-.btn-primary:hover{background:var(--gold2)}
-.btn-outline{background:transparent;color:var(--white);padding:.75rem 1.75rem;border-radius:4px;font-weight:500;font-size:14px;cursor:pointer;border:1px solid rgba(255,255,255,.25);letter-spacing:.02em;transition:all .2s}
-.btn-outline:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.05)}
-.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-.stat-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:1.5rem;transition:border-color .2s}
-.stat-card:hover{border-color:rgba(184,150,90,.3)}
-.stat-num{font-family:var(--ff-display);font-size:2.2rem;font-weight:500;color:var(--gold2);line-height:1}
-.stat-label{font-size:12px;color:rgba(255,255,255,.5);margin-top:.4rem;letter-spacing:.04em}
-.stat-detail{font-size:11px;color:rgba(255,255,255,.3);margin-top:.3rem}
-
-/* ── SECTIONS ── */
-section{padding:5rem 0}
-.section-inner{max-width:1200px;margin:0 auto;padding:0 2rem}
-.section-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:.6rem}
-.section-title{font-family:var(--ff-display);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:500;color:var(--navy);line-height:1.2;margin-bottom:.75rem}
-.section-sub{font-size:15px;color:var(--muted);max-width:580px;line-height:1.7}
-.section-header{margin-bottom:3rem}
-.divider{height:2px;width:48px;background:var(--gold);margin:.75rem 0 1rem}
-
-/* ── BRAND BLOCK ── */
-.brand-block{background:var(--ice2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.brand-inner{max-width:1200px;margin:0 auto;padding:3.5rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.brand-logo-area{display:flex;flex-direction:column;gap:1rem}
-.brand-logo-main{font-family:var(--ff-display);font-size:2rem;font-weight:600;color:var(--navy);letter-spacing:-.3px}
-.brand-logo-main span{color:var(--accent)}
-.brand-logo-sub{font-size:13px;color:var(--muted);font-style:italic;border-left:3px solid var(--gold);padding-left:.75rem;line-height:1.5}
-.brand-tagline-big{font-family:var(--ff-mono);font-size:12px;color:var(--muted);letter-spacing:.1em;margin-top:.5rem}
-.brand-badges{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
-.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:4px 10px;border-radius:3px;letter-spacing:.04em}
-.badge-blue{background:#dbeafe;color:#1e3a8a}
-.badge-green{background:#dcfce7;color:#14532d}
-.badge-amber{background:#fef3c7;color:#78350f}
-.badge-slate{background:#f1f5f9;color:#334155;border:1px solid #e2e8f0}
-.brand-right p{font-size:15px;color:var(--muted);line-height:1.75;margin-bottom:1rem}
-.brand-right strong{color:var(--navy)}
-
-/* ── SERVICIOS GRID ── */
-.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
-.svc-card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.75rem;transition:all .25s;position:relative;overflow:hidden}
-.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
-.svc-card:hover{border-color:var(--navy3);box-shadow:0 4px 24px rgba(11,31,58,.08)}
-.svc-card:hover::before{transform:scaleX(1)}
-.svc-icon{width:40px;height:40px;background:var(--ice);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;font-size:20px;color:var(--navy)}
-.svc-line{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
-.svc-title{font-family:var(--ff-display);font-size:17px;font-weight:500;color:var(--navy);margin-bottom:.6rem}
-.svc-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:1rem}
-.svc-items{list-style:none;display:flex;flex-direction:column;gap:.35rem}
-.svc-items li{font-size:12px;color:var(--muted);display:flex;align-items:flex-start;gap:.5rem}
-.svc-items li::before{content:'→';color:var(--gold);flex-shrink:0;margin-top:1px}
-
-/* ── VALUE PROP ── */
-.value-bg{background:var(--navy)}
-.value-inner{max-width:1200px;margin:0 auto;padding:5rem 2rem}
-.value-title{font-family:var(--ff-display);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:500;color:var(--white);margin-bottom:.75rem}
-.value-sub{color:rgba(255,255,255,.55);font-size:15px;max-width:560px;margin-bottom:3rem}
-.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
-@media(max-width:700px){.diff-grid{grid-template-columns:1fr}}
-.diff-header{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08)}
-@media(max-width:700px){.diff-header{grid-template-columns:1fr;grid-column:1}}
-.diff-col-head{background:rgba(255,255,255,.04);padding:.75rem 1.1rem;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4)}
-.diff-col-head.ours{background:rgba(26,126,212,.15);color:var(--gold2)}
-.diff-row-wrap{display:contents}
-.diff-criterion{background:rgba(255,255,255,.03);padding:.85rem 1.1rem;font-size:12px;font-weight:500;color:rgba(255,255,255,.55);border-right:1px solid rgba(255,255,255,.08)}
-.diff-generic{background:rgba(255,255,255,.02);padding:.85rem 1.1rem;font-size:12px;color:rgba(255,255,255,.35);line-height:1.5}
-.diff-ours{background:rgba(26,126,212,.06);padding:.85rem 1.1rem;font-size:12px;color:rgba(255,255,255,.75);font-weight:500;line-height:1.5}
-.value-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:3px;margin-top:.4rem}
-.vp-hi{background:rgba(52,211,153,.12);color:#6ee7b7}
-.vp-lo{background:rgba(239,68,68,.1);color:#fca5a5}
-.vp-summary{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:2rem;margin-top:2.5rem}
-.vp-summary-title{font-family:var(--ff-display);font-size:18px;color:var(--white);margin-bottom:.6rem}
-.vp-summary-text{font-size:14px;color:rgba(255,255,255,.6);line-height:1.75}
-
-/* ── CASOS DE USO ── */
-.cases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
-.case-card{background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:box-shadow .25s}
-.case-card:hover{box-shadow:0 6px 32px rgba(11,31,58,.1)}
-.case-top{background:var(--navy);padding:1.25rem 1.5rem}
-.case-tag{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:.4rem}
-.case-title{font-family:var(--ff-display);font-size:16px;color:var(--white);font-weight:500}
-.case-body{padding:1.25rem 1.5rem}
-.case-metric{font-family:var(--ff-display);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
-.case-metric-label{font-size:11px;color:var(--muted);margin-top:.25rem;margin-bottom:.75rem}
-.case-desc{font-size:13px;color:var(--muted);line-height:1.6}
-.case-badges{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.75rem}
-
-/* ── MÉTODO ── */
-.method-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:step}
-@media(max-width:700px){.method-steps{grid-template-columns:1fr 1fr}}
-.method-step{position:relative;padding:1.5rem}
-.step-num{font-family:var(--ff-display);font-size:3rem;font-weight:600;color:var(--border);line-height:1;margin-bottom:.75rem}
-.step-title{font-size:15px;font-weight:500;color:var(--navy);margin-bottom:.4rem}
-.step-desc{font-size:13px;color:var(--muted);line-height:1.6}
-.step-connector{position:absolute;top:2.25rem;right:-1rem;font-size:20px;color:var(--border);z-index:1}
-@media(max-width:700px){.step-connector{display:none}}
-
-/* ── FRAMEWORKS ── */
-.fw-grid{display:flex;flex-wrap:wrap;gap:.75rem}
-.fw-chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--ice);border:1px solid var(--border);border-radius:4px;padding:.4rem .85rem;font-size:12px;color:var(--navy);font-weight:500}
-.fw-chip svg{width:14px;height:14px;opacity:.5}
-
-/* ── PERFIL ── */
-.profile-grid{display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:start}
-@media(max-width:700px){.profile-grid{grid-template-columns:1fr}}
-.profile-card{background:var(--navy);border-radius:12px;padding:2rem;color:var(--white)}
-.profile-initials{width:72px;height:72px;border-radius:50%;background:rgba(184,150,90,.2);border:2px solid rgba(184,150,90,.3);display:flex;align-items:center;justify-content:center;font-family:var(--ff-display);font-size:22px;color:var(--gold2);margin-bottom:1rem}
-.profile-name{font-family:var(--ff-display);font-size:20px;font-weight:500;margin-bottom:.25rem}
-.profile-role{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.25rem}
-.profile-links{display:flex;flex-direction:column;gap:.5rem}
-.profile-link{display:flex;align-items:center;gap:.5rem;font-size:12px;color:rgba(255,255,255,.55);text-decoration:none}
-.profile-link:hover{color:var(--gold2)}
-.profile-sep{border:none;border-top:1px solid rgba(255,255,255,.08);margin:1rem 0}
-.profile-content h3{font-family:var(--ff-display);font-size:1.5rem;color:var(--navy);margin-bottom:.5rem}
-.profile-content p{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:1rem}
-.expertise-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.25rem}
-.expertise-item{display:flex;align-items:flex-start;gap:.5rem;font-size:13px;color:var(--muted)}
-.expertise-item::before{content:'✓';color:var(--gold);flex-shrink:0;font-weight:600}
-
-/* ── CONTACT ── */
-.contact-bg{background:var(--ice2);border-top:1px solid var(--border)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
-@media(max-width:700px){.contact-grid{grid-template-columns:1fr}}
-.contact-info h3{font-family:var(--ff-display);font-size:1.6rem;color:var(--navy);margin-bottom:.5rem}
-.contact-info p{font-size:14px;color:var(--muted);margin-bottom:1.5rem;line-height:1.7}
-.contact-detail{display:flex;align-items:center;gap:.75rem;font-size:14px;color:var(--muted);margin-bottom:.75rem}
-.contact-detail strong{color:var(--navy)}
-.contact-form{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:2rem}
-.form-group{margin-bottom:1.25rem}
-.form-group label{display:block;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--navy);margin-bottom:.4rem;text-transform:uppercase}
-.form-group input,.form-group select,.form-group textarea{width:100%;border:1px solid var(--border);border-radius:4px;padding:.65rem .85rem;font-size:14px;font-family:var(--ff-body);color:var(--text);background:var(--white);outline:none;transition:border-color .2s}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
-.form-group textarea{height:110px;resize:vertical}
-.form-submit{width:100%;background:var(--navy);color:var(--white);padding:.8rem;border:none;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;letter-spacing:.03em;transition:background .2s}
-.form-submit:hover{background:var(--steel)}
-.form-note{font-size:11px;color:var(--muted);margin-top:.75rem;text-align:center}
-
-/* ── CHATBOT ── */
-.chat-fab{position:fixed;bottom:2rem;right:2rem;z-index:200;display:flex;flex-direction:column;align-items:flex-end;gap:.75rem}
-.chat-btn{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--white);border:none;cursor:pointer;font-size:22px;box-shadow:0 4px 20px rgba(11,31,58,.3);display:flex;align-items:center;justify-content:center;transition:transform .2s}
-.chat-btn:hover{transform:scale(1.05)}
-.chat-window{background:var(--white);border:1px solid var(--border);border-radius:12px;width:360px;max-width:calc(100vw - 2rem);box-shadow:0 8px 40px rgba(11,31,58,.15);overflow:hidden;display:none;flex-direction:column}
+/* VOICE: sobrio, de banca y comité; seguridad antes que novedad
+   IDEA: el informe que llega al comité de riesgos, ahora asistido por IA
+   PICTURE: un tablero de comité ilustrativo (mapa P × I, KPIs, alerta revisada por una persona)
+   COLOUR and TYPE: marino #0B1F3A, oro #B8965A, azul #1A7ED4; Playfair Display + DM Sans (marca Prime)
+   LAYOUT: hero dividido con el tablero, franjas a todo el ancho, formulario de una columna */
+:root{color-scheme:light;--navy:#0B1F3A;--navy2:#132847;--steel:#2E5580;--ice:#F4F8FD;--gold:#B8965A;--gold2:#D4AF72;--blue:#1A7ED4;--muted:#5A718A;--line:#D0DDE9;--red:#C0392B;--green:#1E8A5A;--amber:#D49A2A}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:16px/1.6 'DM Sans',system-ui,sans-serif;color:var(--navy);background:#fff;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,96px) 0}
+.eye{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:4px;font:700 15px 'DM Sans',sans-serif;text-decoration:none;border:1px solid var(--navy);cursor:pointer}
+.btn.pri{background:var(--navy);color:#fff}.btn.sec{background:#fff;color:var(--navy);border-color:var(--line)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo b{display:block;font:700 20px/1 'Playfair Display',serif}.logo span{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.links{display:flex;gap:26px;align-items:center;font-size:15px}.links a{text-decoration:none;color:var(--steel)}
+@media(max-width:860px){.links a:not(.btn){display:none}}
+.hero{background:var(--ice);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(36px,5vw,56px);margin-bottom:18px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px;font-size:14px;color:var(--muted)}.facts b{color:var(--navy)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 60px rgba(11,31,58,.12);padding:22px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:16px}.ph b{font-size:15px}.ph span{font-size:12px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:480px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:6px;padding:10px 12px}.kpi small{display:block;font-size:11px;color:var(--muted)}.kpi b{font:700 24px 'DM Sans',sans-serif}.kpi i{font-style:normal;font-size:11px}
+.pgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:stretch}
+.ylab{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:var(--muted);text-align:center}
+.heat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.heat div{aspect-ratio:1.6;border-radius:3px;position:relative;display:flex;align-items:center;justify-content:center;font:700 12px 'DM Sans',sans-serif;color:#fff}
+.xlab{grid-column:2;font-size:11px;color:var(--muted);text-align:center}
+.alert{margin-top:14px;display:flex;gap:12px;align-items:flex-start;background:var(--ice);border-left:4px solid var(--blue);border-radius:4px;padding:10px 12px;font-size:13px}
+.alert b{display:block;font-size:13px}.alert span{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:10px;text-align:right}
+.principle{background:var(--navy);color:#fff}
+.principle .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:40px;align-items:center}
+.principle h2{color:#fff;font-size:clamp(30px,4vw,46px)}.principle h2 em{font-style:normal;color:var(--gold2)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pillars div{border-top:2px solid var(--gold);padding-top:14px}.pillars b{display:block;font-size:17px;margin-bottom:6px}.pillars p{font-size:15px;color:rgba(255,255,255,.72)}
+@media(max-width:900px){.principle .wrap,.pillars{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:8px;padding:28px;background:#fff;display:flex;flex-direction:column}
+.card .ic{width:44px;height:44px;border-radius:8px;background:var(--ice);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card h3{font-size:24px;margin-bottom:10px}.card p{color:var(--muted)}
+.card ul{list-style:none;padding:0;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.card li{padding-left:18px;position:relative;font-size:15px}.card li:before{content:'';position:absolute;left:0;top:10px;width:8px;height:2px;background:var(--gold)}
+.alt{background:var(--ice);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
+.step b{display:block;font:700 44px/1 'Playfair Display',serif;color:var(--gold);margin-bottom:10px}.step h3{font-size:21px;margin-bottom:8px}.step p{font-size:15px;color:var(--muted)}
+.gov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:860px){.gov{grid-template-columns:minmax(0,1fr)}}
+.gl{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
+.gl li{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.gl li span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:14px;color:var(--steel);background:#fff}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:center}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+.bio{border-left:4px solid var(--gold);padding-left:22px}.bio h3{font-size:24px}.bio small{display:block;color:var(--muted);margin:4px 0 14px}
+form{display:flex;flex-direction:column;gap:14px;max-width:560px}
+label{font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
+input,select,textarea{font:16px 'DM Sans',sans-serif;border:1px solid var(--line);border-radius:4px;padding:12px;min-height:48px;color:var(--navy);background:#fff}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+.cinfo p{margin-top:10px}.cinfo b{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.ok{display:none;background:#E8F5EE;border-left:4px solid var(--green);padding:14px;border-radius:4px}
+footer{background:var(--navy);color:rgba(255,255,255,.65);font-size:14px;padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.chat-btn{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;border:0;background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(11,31,58,.3);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chat-window{position:fixed;right:20px;bottom:90px;z-index:60;width:min(370px,calc(100vw - 40px));height:min(500px,calc(100vh - 130px));background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 50px rgba(11,31,58,.25);display:none;flex-direction:column;overflow:hidden}
 .chat-window.open{display:flex}
-.chat-head{background:var(--navy);padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
-.chat-head-title{font-size:14px;font-weight:500;color:var(--white)}
-.chat-head-sub{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px}
-.chat-close{background:transparent;border:none;color:rgba(255,255,255,.5);font-size:18px;cursor:pointer;padding:2px 6px}
-.chat-close:hover{color:var(--white)}
-.chat-messages{padding:1rem;height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:.75rem}
-.msg{max-width:82%;padding:.65rem .9rem;border-radius:10px;font-size:13px;line-height:1.55}
-.msg.bot{background:var(--ice);color:var(--text);align-self:flex-start}
-.msg.user{background:var(--navy);color:var(--white);align-self:flex-end}
-.chat-input-row{padding:.75rem;border-top:1px solid var(--border);display:flex;gap:.5rem}
-.chat-input{flex:1;border:1px solid var(--border);border-radius:4px;padding:.5rem .75rem;font-size:13px;font-family:var(--ff-body);outline:none}
-.chat-input:focus{border-color:var(--accent)}
-.chat-send{background:var(--navy);color:var(--white);border:none;border-radius:4px;padding:.5rem .85rem;font-size:13px;cursor:pointer}
-.chat-send:hover{background:var(--steel)}
-.chat-thinking{color:var(--muted);font-size:12px;padding:0 1rem .5rem;font-style:italic}
-
-/* ── FOOTER ── */
-footer{background:var(--navy);color:rgba(255,255,255,.45);padding:3rem 0 1.5rem}
-.footer-inner{max-width:1200px;margin:0 auto;padding:0 2rem}
-.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
-@media(max-width:700px){.footer-top{grid-template-columns:1fr}}
-.footer-brand-name{font-family:var(--ff-display);font-size:16px;color:var(--white);margin-bottom:.3rem}
-.footer-brand-line{font-size:11px;color:var(--gold2);letter-spacing:.06em;margin-bottom:.75rem}
-.footer-brand-desc{font-size:13px;line-height:1.65}
-.footer-col h4{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:.75rem}
-.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
-.footer-col ul li a{font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
-.footer-col ul li a:hover{color:rgba(255,255,255,.8)}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:1.25rem;display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.footer-bottom-right{display:flex;gap:1rem}
-
-/* ── LANG TOGGLE ── */
-.es-content{display:block}
-.en-content{display:none}
-.lang-en .es-content{display:none}
-.lang-en .en-content{display:block}
-
-/* ── UTILITIES ── */
-@media(max-width:900px){
-  .hero-inner{grid-template-columns:1fr;gap:3rem}
-  .hero h1{font-size:clamp(2rem,9vw,2.9rem);line-height:1.12}
-  .hero-eyebrow{margin-bottom:1.25rem;font-size:10px;letter-spacing:.07em}
-  .hero-stats{grid-template-columns:repeat(2,1fr)}
-  .brand-inner,.profile-grid,.diff-header,.diff-grid{grid-template-columns:1fr}
-  .diff-header{grid-column:1}
-  .method-steps{grid-template-columns:1fr 1fr}
-  .contact-grid{grid-template-columns:1fr}
-  .footer-top{grid-template-columns:1fr}
-  .nav-links{display:none}
-}
-.fade-in{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
-.fade-in.visible{opacity:1;transform:none}
+.chat-head{background:var(--navy);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.chat-head b{display:block;font-size:15px}.chat-head small{color:var(--gold2);font-size:12px}
+.chat-close{background:none;border:0;color:#fff;font-size:20px;width:44px;height:44px;cursor:pointer}
+.chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--ice)}
+.msg{max-width:85%;padding:10px 12px;border-radius:8px;font-size:14px;white-space:pre-wrap}
+.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start}.msg.user{background:var(--navy);color:#fff;align-self:flex-end}
+.chat-thinking{font-size:12px;color:var(--muted);padding:4px 14px;display:none}
+.chat-input-row{display:flex;border-top:1px solid var(--line)}
+.chat-input{flex:1;border:0;border-radius:0}.chat-send{border:0;background:var(--gold);color:#fff;width:52px;font-size:18px;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.panel{animation:rise .7s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(16px)}}}
 </style>
 </head>
 <body>
+<nav><div class="wrap nav">
+  <a class="logo" href="#inicio" style="text-decoration:none"><b>FinRisk IA Solutions</b><span>by Prime Consulting International</span></a>
+  <div class="links"><a href="#soluciones">Soluciones</a><a href="#metodo">Cómo trabajamos</a><a href="#gobierno">Gobierno de IA</a><a class="btn pri" href="#contacto">Agendar demo</a></div>
+</div></nav>
 
-<!-- TOPBAR -->
-<div class="topbar">
-  <div class="topbar-inner">
-    <span class="es-content">Miami, FL · América Latina · informes@primeconsulting-int.com</span>
-    <span class="en-content">Miami, FL · Latin America · informes@primeconsulting-int.com</span>
-    <div class="topbar-right">
-      <a href="tel:+17866050670">(1) 786-605-0670</a>
-      <a href="mailto:informes@primeconsulting-int.com">Contacto</a>
-    </div>
+<header class="hero" id="inicio"><div class="wrap">
+  <div>
+    <p class="eye">IA para la gestión de riesgos financieros</p>
+    <h1>Inteligencia artificial aplicada al riesgo que importa</h1>
+    <p class="lead">Agentes, tableros y gobierno de IA diseñados para equipos de riesgo de bancos, cajas, aseguradoras y fondos de pensiones de Latinoamérica. Con los marcos regulatorios incorporados y entregables listos para el comité.</p>
+    <div class="cta"><a class="btn pri" href="#contacto">Agendar una demo</a><a class="btn sec" href="#soluciones">Ver soluciones</a></div>
+    <div class="facts"><span><b>4</b> líneas de solución</span><span><b>4 a 8 semanas</b> por módulo</span><span><b>100 %</b> sector financiero</span></div>
   </div>
-</div>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <div class="nav-logo">
-      <span class="nav-logo-main">Prime Consulting</span>
-      <span class="nav-logo-sub">International LLC</span>
-      <span class="nav-logo-badge">⬡ FinRisk IA Solutions</span>
+  <div>
+    <div class="panel" role="img" aria-label="Ejemplo ilustrativo de un tablero de riesgo operacional para el comité">
+      <div class="ph"><b>Perfil de riesgo operacional · Comité</b><span>Datos de ejemplo</span></div>
+      <div class="kpis">
+        <div class="kpi"><small>Riesgos evaluados</small><b>148</b> <i style="color:var(--muted)">12 áreas</i></div>
+        <div class="kpi"><small>Fuera de apetito</small><b style="color:var(--red)">9</b> <i style="color:var(--red)">requieren decisión</i></div>
+        <div class="kpi"><small>Controles probados</small><b>71 %</b> <i style="color:var(--green)">↑ en el trimestre</i></div>
+      </div>
+      <div class="pgrid">
+        <div class="ylab">Probabilidad</div>
+        <div class="heat" id="heat"></div>
+        <div class="xlab">Impacto</div>
+      </div>
+      <div class="alert"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#1A7ED4" stroke-width="2"/><path d="M10 5v6M10 14v1" stroke="#1A7ED4" stroke-width="2" stroke-linecap="round"/></svg>
+        <div><b>El agente sugiere revisar 3 controles de conciliación</b><span>Pendiente de validación por el analista de riesgos antes del comité.</span></div></div>
     </div>
-    <ul class="nav-links">
-      <li><a href="#servicios" onclick="goToSection('servicios')">Servicios</a></li>
-      <li><a href="#valor" onclick="goToSection('valor')">Propuesta de Valor</a></li>
-      <li><a href="#casos" onclick="goToSection('casos')">Casos de Uso</a></li>
-      <li><a href="#metodologia" onclick="goToSection('metodologia')">Metodología</a></li>
-      <li><a href="#perfil" onclick="goToSection('perfil')">Perfil</a></li>
-    </ul>
-    <div style="display:flex;align-items:center;gap:.5rem">
-      <button class="lang-btn" onclick="toggleLang()">EN / ES</button>
-      <button class="nav-cta" onclick="goToSection('contacto')">
-        <span class="es-content">Solicitar Consulta</span>
-        <span class="en-content">Request a Consultation</span>
-      </button>
-    </div>
+    <p class="note">Vista ilustrativa con datos de ejemplo</p>
   </div>
-</nav>
+</div></header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg-pattern"></div>
-  <div class="hero-grid-lines"></div>
-  <div class="hero-inner">
-    <div>
-      <div class="hero-eyebrow"><span></span>
-        <span class="eyebrow-text es-content">FinRisk IA Solutions · Prime Consulting International</span>
-        <span class="eyebrow-text en-content">FinRisk IA Solutions · Prime Consulting International</span>
-      </div>
-      <h1 class="es-content">Transformamos la gestión del riesgo en una ventaja competitiva con inteligencia artificial</h1>
-      <h1 class="en-content">We transform risk management into a competitive advantage with artificial intelligence</h1>
-      <p class="hero-sub es-content">Soluciones de IA diseñadas para equipos de riesgo en entidades financieras latinoamericanas. Marcos regulatorios nativos. Entregables listos para comité desde el primer sprint.</p>
-      <p class="hero-sub en-content">AI solutions designed for risk teams in Latin American financial institutions. Native regulatory frameworks. Committee-ready deliverables from the first sprint.</p>
-      <div class="hero-tagline">
-        <span class="es-content">— Inteligencia artificial aplicada al riesgo que importa.</span>
-        <span class="en-content">— Artificial intelligence applied to the risk that matters.</span>
-      </div>
-      <div class="hero-actions">
-        <button class="btn-primary" onclick="goToSection('contacto')">
-          <span class="es-content">Agendar Consulta Ejecutiva</span>
-          <span class="en-content">Schedule Executive Consultation</span>
-        </button>
-        <button class="btn-outline" onclick="goToSection('servicios')">
-          <span class="es-content">Ver Servicios</span>
-          <span class="en-content">View Services</span>
-        </button>
-      </div>
-    </div>
-    <div class="hero-stats">
-      <div class="stat-card">
-        <div class="stat-num">4</div>
-        <div class="stat-label es-content">Líneas de Servicio Especializadas</div>
-        <div class="stat-label en-content">Specialized Service Lines</div>
-        <div class="stat-detail es-content">Diseño IA · Dashboards · Talleres · Gobernanza</div>
-        <div class="stat-detail en-content">AI Design · Dashboards · Workshops · Governance</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">15+</div>
-        <div class="stat-label es-content">Herramientas Desplegadas</div>
-        <div class="stat-label en-content">Deployed Tools</div>
-        <div class="stat-detail">SGRIA · ORION-IA · SGCN · ICAAP · RCSA · SMIT</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">100%</div>
-        <div class="stat-label es-content">Foco Sector Financiero</div>
-        <div class="stat-label en-content">Financial Sector Focus</div>
-        <div class="stat-detail">Basel II/III · COSO ERM · ISO 31000 · Latam regs</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">4–8</div>
-        <div class="stat-label es-content">Semanas por Entregable</div>
-        <div class="stat-label en-content">Weeks per Deliverable</div>
-        <div class="stat-detail es-content">Valor demostrable desde el primer módulo</div>
-        <div class="stat-detail en-content">Demonstrable value from the first module</div>
-      </div>
-    </div>
+<section class="principle band"><div class="wrap">
+  <h2>La IA propone.<br><em>Las personas deciden.</em></h2>
+  <div class="pillars">
+    <div><b>Funciona en su intranet</b><p>Herramientas que pueden operar dentro de la infraestructura de la entidad, sin exponer sus datos.</p></div>
+    <div><b>Listo para el comité</b><p>Cada solución se entrega con manuales, pruebas documentadas, informe de cierre y gobierno.</p></div>
+    <div><b>Riesgo e IA, juntos</b><p>Un equipo con experiencia en riesgo bancario regulado que además diseña e implementa IA.</p></div>
   </div>
-</section>
+</div></section>
 
-<!-- BRAND BLOCK -->
-<div class="brand-block">
-  <div class="brand-inner">
-    <div class="brand-logo-area">
-      <div class="brand-logo-main"><span>FinRisk IA</span> Solutions</div>
-      <div class="brand-logo-sub es-content">"Inteligencia artificial aplicada<br>al riesgo que importa."</div>
-      <div class="brand-logo-sub en-content">"Artificial intelligence applied<br>to the risk that matters."</div>
-      <div class="brand-tagline-big">A PRIME CONSULTING INTERNATIONAL LLC COMPANY</div>
-      <div class="brand-badges">
-        <span class="badge badge-blue">Basel II / III</span>
-        <span class="badge badge-blue">COSO ERM 2017</span>
-        <span class="badge badge-green">ISO 31000</span>
-        <span class="badge badge-amber">Riesgo Operacional</span>
-        <span class="badge badge-slate">IA Aplicada</span>
-        <span class="badge badge-slate">Latam</span>
-      </div>
-    </div>
-    <div class="brand-right">
-      <p class="es-content"><strong>FinRisk IA Solutions</strong> es la línea especializada de Prime Consulting International LLC para el diseño e implementación de soluciones de inteligencia artificial en la gestión del riesgo operacional de entidades financieras latinoamericanas.</p>
-      <p class="en-content"><strong>FinRisk IA Solutions</strong> is the specialized line of Prime Consulting International LLC for designing and implementing artificial intelligence solutions in operational risk management for Latin American financial institutions.</p>
-      <p class="es-content">A diferencia de las consultoras generalistas de IA, combinamos profundidad en riesgo bancario con capacidad técnica de implementación — entregando marcos de gobernanza, agentes especializados y herramientas analíticas que el equipo del cliente puede operar con autonomía desde el primer día.</p>
-      <p class="en-content">Unlike generalist AI consultancies, we combine depth in banking risk with technical implementation capability — delivering governance frameworks, specialized agents, and analytical tools that the client's team can operate autonomously from day one.</p>
-    </div>
+<section class="band" id="soluciones"><div class="wrap">
+  <p class="eye">Soluciones</p>
+  <h2>Cuatro frentes para usar la IA con control</h2>
+  <p class="lead">Se contratan por separado o como un programa integral, en módulos de 4 a 8 semanas.</p>
+  <div class="cards">
+    <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div>
+      <h3>Agentes de IA para riesgos</h3><p>Asistentes especializados que le quitan al analista el trabajo repetitivo.</p>
+      <ul><li>Redacción de riesgos: consecuencia, evento y causa</li><li>Revisión de contratos de terceros</li><li>Borradores de informes para el comité</li><li>Consultas sobre normativa interna y regulatoria</li></ul></article>
+    <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <h3>Tableros de inteligencia de riesgo</h3><p>Aplicaciones independientes para medir, consolidar y reportar.</p>
+      <ul><li>Gestión integral de riesgos (Dashboard GIR)</li><li>Autoevaluación de riesgos y controles (RCSA)</li><li>Riesgo de terceros (TPRM)</li><li>ICAAP, ALM, KRI y alertas tempranas</li></ul></article>
+    <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Gobierno de IA y cumplimiento</h3><p>Políticas, controles y documentación para que la IA pase una auditoría.</p>
+      <ul><li>Inventario y clasificación de casos de uso</li><li>Evaluación de riesgos de IA antes de producción</li><li>Matrices y formatos de gobierno de IA</li><li>Alineado con ISO/IEC 42001 y NIST AI RMF</li></ul></article>
+    <article class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1F3A" stroke-width="2" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c3 2 9 2 12 0v-5"/></svg></div>
+      <h3>Formación y talleres</h3><p>Programas presenciales y virtuales para que los equipos usen la IA con criterio.</p>
+      <ul><li>IA aplicada a riesgo operacional y continuidad</li><li>Gobierno de modelos y de IA</li><li>Casos prácticos con datos anonimizados</li><li>Guías para facilitadores internos</li></ul></article>
   </div>
-</div>
+</div></section>
 
-<!-- SERVICIOS -->
-<section id="servicios">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-label es-content">Líneas de Servicio · FinRisk IA Solutions</div>
-      <div class="section-label en-content">Service Lines · FinRisk IA Solutions</div>
-      <h2 class="section-title es-content">Soluciones IA especializadas<br>para cada dimensión del riesgo</h2>
-      <h2 class="section-title en-content">Specialized AI solutions<br>for every risk dimension</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="services-grid">
-
-      <div class="svc-card fade-in">
-        <div class="svc-icon">⚙</div>
-        <div class="svc-line es-content">Línea 1</div>
-        <div class="svc-line en-content">Line 1</div>
-        <div class="svc-title es-content">Diseño de Agentes IA de Riesgo</div>
-        <div class="svc-title en-content">Risk AI Agent Design</div>
-        <div class="svc-desc es-content">GPT Agents especializados para unidades de riesgo operacional, BCM y cumplimiento. Paquetes completos: prompt + manuales + pruebas + cierre.</div>
-        <div class="svc-desc en-content">Specialized GPT Agents for operational risk, BCM, and compliance units. Full packages: prompt + manuals + testing + closure reports.</div>
-        <ul class="svc-items">
-          <li class="es-content">Levantamiento metodológico y diseño de prompts</li>
-          <li class="en-content">Methodological survey and prompt design</li>
-          <li class="es-content">Integración COSO / Basel / ISO 31000</li>
-          <li class="en-content">COSO / Basel / ISO 31000 integration</li>
-          <li class="es-content">Validación con checklist de 54 puntos</li>
-          <li class="en-content">54-point checklist validation</li>
-        </ul>
-      </div>
-
-      <div class="svc-card fade-in">
-        <div class="svc-icon">📊</div>
-        <div class="svc-line es-content">Línea 2</div>
-        <div class="svc-line en-content">Line 2</div>
-        <div class="svc-title es-content">Dashboards e Inteligencia de Riesgo</div>
-        <div class="svc-title en-content">Risk Intelligence Dashboards</div>
-        <div class="svc-desc es-content">Herramientas analíticas standalone para monitoreo, reporte y gestión del riesgo. Sin dependencias externas, operables en intranet bancaria.</div>
-        <div class="svc-desc en-content">Standalone analytical tools for risk monitoring and reporting. No external dependencies, operable on banking intranet.</div>
-        <ul class="svc-items">
-          <li>RCSA · ORMON · ICAAP · SGRIA</li>
-          <li class="es-content">KRI/KPI/KCI con alertas automáticas</li>
-          <li class="en-content">KRI/KPI/KCI with automated alerts</li>
-          <li class="es-content">LDA · Monte Carlo · VaR · sVaR</li>
-          <li class="en-content">LDA · Monte Carlo · VaR · sVaR</li>
-        </ul>
-      </div>
-
-      <div class="svc-card fade-in">
-        <div class="svc-icon">🎓</div>
-        <div class="svc-line es-content">Línea 3</div>
-        <div class="svc-line en-content">Line 3</div>
-        <div class="svc-title es-content">Talleres y Capacitación Especializada</div>
-        <div class="svc-title en-content">Specialized Training & Workshops</div>
-        <div class="svc-desc es-content">Programas formativos para equipos de riesgo: uso de IA, gobernanza de modelos, marcos regulatorios y análisis cuantitativo aplicado.</div>
-        <div class="svc-desc en-content">Training programs for risk teams: AI usage, model governance, regulatory frameworks, and applied quantitative analysis.</div>
-        <ul class="svc-items">
-          <li class="es-content">Talleres presenciales y virtuales</li>
-          <li class="en-content">In-person and virtual workshops</li>
-          <li class="es-content">Guías de facilitador y materiales</li>
-          <li class="en-content">Facilitator guides and materials</li>
-          <li class="es-content">Casos con datos reales anonimizados</li>
-          <li class="en-content">Cases with anonymized real data</li>
-        </ul>
-      </div>
-
-      <div class="svc-card fade-in">
-        <div class="svc-icon">🛡</div>
-        <div class="svc-line es-content">Línea 4</div>
-        <div class="svc-line en-content">Line 4</div>
-        <div class="svc-title es-content">Gobernanza IA & Cumplimiento</div>
-        <div class="svc-title en-content">AI Governance & Compliance</div>
-        <div class="svc-desc es-content">Políticas, marcos de control y documentación de gobernanza para el uso de IA en entidades financieras reguladas de Latinoamérica.</div>
-        <div class="svc-desc en-content">Policies, control frameworks, and governance documentation for AI use in regulated Latin American financial institutions.</div>
-        <ul class="svc-items">
-          <li>POL · MAN · MET · PRO-RO-IA</li>
-          <li class="es-content">Matrices SGRIA (F-IA-001 a F-IA-019)</li>
-          <li class="en-content">SGRIA matrices (F-IA-001 to F-IA-019)</li>
-          <li class="es-content">Alineación SIPEN · SBS · ASOBANCARIA</li>
-          <li class="en-content">SIPEN · SBS · ASOBANCARIA alignment</li>
-        </ul>
-      </div>
-
-    </div>
+<section class="band alt" id="metodo"><div class="wrap">
+  <p class="eye">Cómo trabajamos</p>
+  <h2>Valor visible desde el primer entregable</h2>
+  <div class="steps">
+    <div class="step"><b>01</b><h3>Diagnóstico</h3><p>Procesos, datos, normativa aplicable y casos de uso con mayor retorno.</p></div>
+    <div class="step"><b>02</b><h3>Diseño</h3><p>Solución, controles y criterios de éxito acordados con el área de riesgos.</p></div>
+    <div class="step"><b>03</b><h3>Implementación</h3><p>Construcción, pruebas documentadas y puesta en marcha supervisada.</p></div>
+    <div class="step"><b>04</b><h3>Transferencia</h3><p>Manuales, entrenamiento e informe de cierre para que su equipo opere solo.</p></div>
   </div>
-</section>
+</div></section>
 
-<!-- PROPUESTA DE VALOR -->
-<section id="valor" class="value-bg">
-  <div class="value-inner">
-    <div class="section-label" style="color:rgba(255,255,255,.35)">
-      <span class="es-content">Diferenciación Estratégica</span>
-      <span class="en-content">Strategic Differentiation</span>
-    </div>
-    <h2 class="value-title es-content">¿Por qué FinRisk IA Solutions<br>frente a consultoras generalistas de IA?</h2>
-    <h2 class="value-title en-content">Why FinRisk IA Solutions<br>vs. generalist AI consultancies?</h2>
-    <div class="divider" style="background:var(--gold)"></div>
-    <p class="value-sub es-content">Las firmas de IA generales no conocen el lenguaje del riesgo bancario. Nosotros lo hablamos con fluidez — y lo implementamos.</p>
-    <p class="value-sub en-content">General AI firms don't speak the language of banking risk. We speak it fluently — and we implement it.</p>
-
-    <div style="overflow-x:auto">
-    <table style="width:100%;border-collapse:collapse;min-width:500px">
-      <thead>
-        <tr>
-          <th style="background:rgba(255,255,255,.04);padding:.75rem 1rem;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);text-align:left;border-bottom:1px solid rgba(255,255,255,.08)">
-            <span class="es-content">Criterio</span><span class="en-content">Criterion</span>
-          </th>
-          <th style="background:rgba(255,255,255,.04);padding:.75rem 1rem;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);text-align:left;border-bottom:1px solid rgba(255,255,255,.08)">
-            <span class="es-content">Consultora IA Generalista</span><span class="en-content">Generalist AI Firm</span>
-          </th>
-          <th style="background:rgba(26,126,212,.15);padding:.75rem 1rem;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);text-align:left;border-bottom:1px solid rgba(255,255,255,.08)">
-            FinRisk IA Solutions
-          </th>
-        </tr>
-      </thead>
-      <tbody id="diff-tbody">
-      </tbody>
-    </table>
-    </div>
-
-    <div class="vp-summary">
-      <div class="vp-summary-title es-content">Posicionamiento único</div>
-      <div class="vp-summary-title en-content">Unique positioning</div>
-      <p class="vp-summary-text es-content">FinRisk IA Solutions es la única firma especializada en diseño e implementación de soluciones de IA para gestión del riesgo operacional en entidades financieras latinoamericanas — entregando no solo tecnología, sino marcos de gobernanza, documentación regulatoria y capacidades instaladas que permiten al cliente operar con autonomía desde el primer día.</p>
-      <p class="vp-summary-text en-content">FinRisk IA Solutions is the only firm specialized in designing and implementing AI solutions for operational risk management in Latin American financial institutions — delivering not just technology, but governance frameworks, regulatory documentation, and installed capabilities that allow the client to operate autonomously from day one.</p>
-    </div>
+<section class="band" id="gobierno"><div class="wrap gov">
+  <div>
+    <p class="eye">Gobierno de IA</p>
+    <h2>La pregunta no es si usar IA, sino cómo demostrar que está bajo control</h2>
+    <p class="lead">Cada despliegue de FinRisk incluye su propio gobierno, para responder al directorio, al auditor y al supervisor.</p>
+    <div class="chips"><span>ISO/IEC 42001</span><span>ISO/IEC 23894</span><span>NIST AI RMF</span><span>ISO 31000</span><span>COSO ERM 2017</span><span>Basilea II/III</span><span>ISO 22301</span><span>COBIT 2019</span></div>
   </div>
-</section>
+  <ul class="gl">
+    <li><span>1</span><div><b>Inventario de casos de uso</b><br>Clasificados por criticidad e impacto en clientes y en la operación.</div></li>
+    <li><span>2</span><div><b>Evaluación previa a producción</b><br>Riesgos de cada solución analizados antes de usarla.</div></li>
+    <li><span>3</span><div><b>Trazabilidad</b><br>Qué datos se usaron y qué se recomendó, siempre consultable.</div></li>
+    <li><span>4</span><div><b>Supervisión humana</b><br>Una persona valida antes de que algo llegue al comité.</div></li>
+    <li><span>5</span><div><b>Monitoreo continuo</b><br>Pruebas periódicas del desempeño y ajustes documentados.</div></li>
+  </ul>
+</div></section>
 
-<!-- CASOS DE USO -->
-<section id="casos">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-label es-content">Evidencia de Impacto</div>
-      <div class="section-label en-content">Impact Evidence</div>
-      <h2 class="section-title es-content">Resultados medibles en entidades financieras</h2>
-      <h2 class="section-title en-content">Measurable results in financial institutions</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="cases-grid">
-      <div class="case-card fade-in">
-        <div class="case-top">
-          <div class="case-tag">ICAAP · Capital Adequacy</div>
-          <div class="case-title es-content">Dashboard ICAAP con Stress Testing IA</div>
-          <div class="case-title en-content">ICAAP Dashboard with AI Stress Testing</div>
-        </div>
-        <div class="case-body">
-          <div class="case-metric">−65%</div>
-          <div class="case-metric-label es-content">reducción tiempo de reporte a regulador</div>
-          <div class="case-metric-label en-content">reduction in regulatory reporting time</div>
-          <div class="case-desc es-content">Sistema ICAAP standalone con RAF, Plan de Capital, Stress Testing (3 escenarios) y simulación Monte Carlo. Cálculo automático CET1/TSCR+CBR+P2G.</div>
-          <div class="case-desc en-content">Standalone ICAAP system with RAF, Capital Plan, Stress Testing (3 scenarios), and Monte Carlo simulation. Automatic CET1/TSCR+CBR+P2G calculation.</div>
-          <div class="case-badges">
-            <span class="badge badge-blue">Basel III</span>
-            <span class="badge badge-slate">Monte Carlo</span>
-          </div>
-        </div>
-      </div>
-      <div class="case-card fade-in">
-        <div class="case-top">
-          <div class="case-tag">RCSA · Operational Risk</div>
-          <div class="case-title es-content">Plataforma RCSA con Agente GPT</div>
-          <div class="case-title en-content">RCSA Platform with GPT Agent</div>
-        </div>
-        <div class="case-body">
-          <div class="case-metric">47</div>
-          <div class="case-metric-label es-content">brechas de control identificadas en primer ciclo</div>
-          <div class="case-metric-label en-content">control gaps identified in first cycle</div>
-          <div class="case-desc es-content">Herramienta RCSA con matriz de riesgo interactiva, mapeo de causas/eventos/consecuencias, cálculo de riesgo residual y agente GPT para análisis semántico.</div>
-          <div class="case-desc en-content">RCSA tool with interactive risk matrix, cause/event/consequence mapping, residual risk calculation, and GPT agent for semantic analysis.</div>
-          <div class="case-badges">
-            <span class="badge badge-green">COSO ERM</span>
-            <span class="badge badge-slate">GPT Agent</span>
-          </div>
-        </div>
-      </div>
-      <div class="case-card fade-in">
-        <div class="case-top">
-          <div class="case-tag">ALM · Liquidity Risk</div>
-          <div class="case-title es-content">Sistema ALM con Alertas Automáticas</div>
-          <div class="case-title en-content">ALM System with Automated Alerts</div>
-        </div>
-        <div class="case-body">
-          <div class="case-metric">Real-time</div>
-          <div class="case-metric-label es-content">monitoreo LCR · NSFR · IRRBB/EVE</div>
-          <div class="case-metric-label en-content">LCR · NSFR · IRRBB/EVE monitoring</div>
-          <div class="case-desc es-content">Dashboard de liquidez y mercado con VaR, sVaR, LCR, NSFR, stress testing y reporte Pillar 1/2/3 en 8 módulos. Alertas WhatsApp vía Make.com.</div>
-          <div class="case-desc en-content">Liquidity and market dashboard with VaR, sVaR, LCR, NSFR, stress testing, and Pillar 1/2/3 reporting in 8 modules. WhatsApp alerts via Make.com.</div>
-          <div class="case-badges">
-            <span class="badge badge-blue">Basel III LCR</span>
-            <span class="badge badge-amber">IRRBB</span>
-          </div>
-        </div>
-      </div>
-      <div class="case-card fade-in">
-        <div class="case-top">
-          <div class="case-tag">AML · Compliance</div>
-          <div class="case-title es-content">Agente AML con Análisis Semántico</div>
-          <div class="case-title en-content">AML Agent with Semantic Analysis</div>
-        </div>
-        <div class="case-body">
-          <div class="case-metric">−72%</div>
-          <div class="case-metric-label es-content">reducción de falsos positivos en alertas AML</div>
-          <div class="case-metric-label en-content">reduction in AML alert false positives</div>
-          <div class="case-desc es-content">Agente GPT para análisis de operaciones sospechosas con scoring de riesgo, generación de ROS y triage automatizado de alertas de monitoreo transaccional.</div>
-          <div class="case-desc en-content">GPT agent for suspicious transaction analysis with risk scoring, SAR generation, and automated triage of transaction monitoring alerts.</div>
-          <div class="case-badges">
-            <span class="badge badge-green">FATF</span>
-            <span class="badge badge-slate">GPT Agent</span>
-          </div>
-        </div>
-      </div>
-    </div>
+<section class="band alt"><div class="wrap about">
+  <div>
+    <p class="eye">Respaldo</p>
+    <h2>Una línea de Prime Consulting International</h2>
+    <p class="lead">Prime Consulting acompaña a bancos, cajas, aseguradoras y fondos de pensiones de Latinoamérica en gestión integral de riesgos, continuidad, gobierno corporativo y cumplimiento, con experiencia frente a supervisores como SBS, SFC, SIPEN y SSF.</p>
   </div>
-</section>
+  <div class="bio">
+    <h3>Yuri Vladimir Luna Coavoy</h3>
+    <small>CEO y representante legal · Prime Consulting International LLC</small>
+    <p>Consultor en riesgo operacional, continuidad del negocio, seguridad de la información y gestión de crisis, con foco en IA generativa aplicada a la gestión de riesgos. Dirige también ALGERisk, la asociación latinoamericana de gestores de riesgos.</p>
+  </div>
+</div></section>
 
-<!-- METODOLOGÍA -->
-<section id="metodologia" style="background:var(--ice2);border-top:1px solid var(--border)">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-label es-content">Modelo de Entrega</div>
-      <div class="section-label en-content">Delivery Model</div>
-      <h2 class="section-title es-content">Valor demostrable en cada fase</h2>
-      <h2 class="section-title en-content">Demonstrable value at every phase</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="method-steps">
-      <div class="method-step fade-in">
-        <div class="step-num">01</div>
-        <div class="step-title es-content">Diagnóstico</div>
-        <div class="step-title en-content">Diagnosis</div>
-        <div class="step-desc es-content">Levantamiento metodológico, revisión del marco regulatorio aplicable y definición de alcance del agente o herramienta.</div>
-        <div class="step-desc en-content">Methodological survey, review of applicable regulatory framework, and scope definition of the agent or tool.</div>
-        <div class="step-connector">→</div>
-      </div>
-      <div class="method-step fade-in">
-        <div class="step-num">02</div>
-        <div class="step-title es-content">Diseño</div>
-        <div class="step-title en-content">Design</div>
-        <div class="step-desc es-content">Arquitectura de la solución IA, diseño de prompts o módulos, validación contra checklist regulatorio.</div>
-        <div class="step-desc en-content">AI solution architecture, prompt or module design, validation against regulatory checklist.</div>
-        <div class="step-connector">→</div>
-      </div>
-      <div class="method-step fade-in">
-        <div class="step-num">03</div>
-        <div class="step-title es-content">Implementación</div>
-        <div class="step-title en-content">Implementation</div>
-        <div class="step-desc es-content">Desarrollo, pruebas funcionales, ajustes iterativos y documentación completa del entregable.</div>
-        <div class="step-desc en-content">Development, functional testing, iterative adjustments, and complete deliverable documentation.</div>
-        <div class="step-connector">→</div>
-      </div>
-      <div class="method-step fade-in">
-        <div class="step-num">04</div>
-        <div class="step-title es-content">Transferencia</div>
-        <div class="step-title en-content">Transfer</div>
-        <div class="step-desc es-content">Capacitación al equipo, manual de usuario, soporte post-entrega y plan de mantenimiento evolutivo.</div>
-        <div class="step-desc en-content">Team training, user manual, post-delivery support, and evolutionary maintenance plan.</div>
-      </div>
-    </div>
-    <div style="margin-top:3rem">
-      <div class="section-label es-content" style="margin-bottom:.75rem">Marcos de Referencia</div>
-      <div class="section-label en-content" style="margin-bottom:.75rem">Reference Frameworks</div>
-      <div class="fw-grid">
-        <span class="fw-chip">Basel II / III</span>
-        <span class="fw-chip">COSO ERM 2017</span>
-        <span class="fw-chip">ISO 31000:2018</span>
-        <span class="fw-chip">ISO 22301:2019</span>
-        <span class="fw-chip">COBIT 2019</span>
-        <span class="fw-chip">IFRS 9</span>
-        <span class="fw-chip">Resolución 370-15 SIPEN</span>
-        <span class="fw-chip">Resolución 438-20</span>
-        <span class="fw-chip">FATF / GAFI</span>
-        <span class="fw-chip">TIA-942 / Uptime Tier</span>
-        <span class="fw-chip">SBS Perú</span>
-        <span class="fw-chip">CMF Chile</span>
-        <span class="fw-chip">SFC Colombia</span>
-        <span class="fw-chip">BCP Paraguay</span>
-        <span class="fw-chip">ASOBANCARIA</span>
-      </div>
-    </div>
+<section class="band" id="contacto"><div class="wrap contact">
+  <div class="cinfo">
+    <p class="eye">Contacto</p>
+    <h2>Agende una demo de 30 minutos</h2>
+    <p class="lead">Cuéntenos qué quiere resolver. Respondemos en menos de 24 horas hábiles y la primera consulta no tiene costo.</p>
+    <p><b>Correo</b>informes@primeconsulting-int.com</p>
+    <p><b>Teléfono</b>+1 786 605 0670</p>
+    <p><b>Oficina</b>Miami, FL · atención en toda Latinoamérica</p>
   </div>
-</section>
+  <div>
+    <form name="consulta-finrisk" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="consulta-form">
+      <input type="hidden" name="form-name" value="consulta-finrisk">
+      <p hidden><label>No llenar <input name="bot-field"></label></p>
+      <div class="row"><label>Nombre<input name="nombre" required autocomplete="name"></label><label>Cargo<input name="cargo" autocomplete="organization-title"></label></div>
+      <div class="row"><label>Correo<input type="email" name="email" required autocomplete="email"></label><label>Institución<input name="institucion" required autocomplete="organization"></label></div>
+      <label>Área de interés<select name="interes"><option>Agentes de IA para riesgos</option><option>Tableros de inteligencia de riesgo</option><option>Gobierno de IA y cumplimiento</option><option>Formación y talleres</option><option>Programa integral</option></select></label>
+      <label>Mensaje<textarea name="mensaje" placeholder="Qué proceso o informe quiere mejorar"></textarea></label>
+      <button class="btn pri" type="submit">Solicitar demo</button>
+      <p class="ok" id="ok">Gracias. Recibimos su solicitud y le escribiremos en menos de 24 horas hábiles.</p>
+    </form>
+  </div>
+</div></section>
 
-<!-- PERFIL -->
-<section id="perfil">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-label es-content">Equipo Directivo</div>
-      <div class="section-label en-content">Leadership</div>
-      <h2 class="section-title es-content">Doble perfil: riesgo bancario + IA</h2>
-      <h2 class="section-title en-content">Dual profile: banking risk + AI</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="profile-grid">
-      <div class="profile-card">
-        <div class="profile-initials">YL</div>
-        <div class="profile-name">Yuri Vladimir Luna Coavoy</div>
-        <div class="profile-role es-content">Representante Legal · CEO</div>
-        <div class="profile-role en-content">Legal Representative · CEO</div>
-        <div class="profile-sep"></div>
-        <div class="profile-links">
-          <a href="mailto:informes@primeconsulting-int.com" class="profile-link">✉ informes@primeconsulting-int.com</a>
-          <a href="tel:+17866050670" class="profile-link">✆ (1) 786-605-0670</a>
-          <a href="https://algerisk.org" class="profile-link" target="_blank">⬡ ALGERisk Corporation</a>
-        </div>
-        <div class="profile-sep"></div>
-        <div style="font-size:11px;color:rgba(255,255,255,.35);line-height:1.6">
-          Prime Consulting International LLC<br>Miami, FL · América Latina
-        </div>
-      </div>
-      <div class="profile-content">
-        <h3 class="es-content">Consultor con experiencia práctica en banca y tecnología</h3>
-        <h3 class="en-content">Consultant with hands-on experience in banking and technology</h3>
-        <p class="es-content">Especialista en gestión de riesgos financieros con experiencia en el diseño e implementación de soluciones de inteligencia artificial para entidades reguladas en América Latina. Representante Legal de Prime Consulting International LLC (Miami) y ALGERisk Corporation.</p>
-        <p class="en-content">Financial risk management specialist with experience in designing and implementing AI solutions for regulated entities in Latin America. Legal Representative of Prime Consulting International LLC (Miami) and ALGERisk Corporation.</p>
-        <p class="es-content">Combina dominio técnico en riesgo operacional, ALM/liquidez, crédito, capital (ICAAP/RAF), riesgo tecnológico y marcos regulatorios latinoamericanos con capacidad comprobada de desarrollo e implementación de herramientas IA de producción.</p>
-        <p class="en-content">Combines technical mastery in operational risk, ALM/liquidity, credit, capital (ICAAP/RAF), technological risk, and Latin American regulatory frameworks with proven ability to develop and implement production-grade AI tools.</p>
-        <div class="expertise-grid">
-          <div class="expertise-item es-content">Riesgo Operacional (Basel II/III)</div>
-          <div class="expertise-item es-content">ICAAP · RAF · Capital Adequacy</div>
-          <div class="expertise-item es-content">ALM / Liquidez / IRRBB</div>
-          <div class="expertise-item es-content">Continuidad de Negocio (ISO 22301)</div>
-          <div class="expertise-item es-content">Gobernanza IA · SGRIA</div>
-          <div class="expertise-item es-content">Modelos LDA · Monte Carlo · VaR</div>
-          <div class="expertise-item es-content">GPT Agents · Dashboards Standalone</div>
-          <div class="expertise-item es-content">Regulación Latam (SIPEN, SBS, CMF)</div>
-          <div class="expertise-item en-content">Operational Risk (Basel II/III)</div>
-          <div class="expertise-item en-content">ICAAP · RAF · Capital Adequacy</div>
-          <div class="expertise-item en-content">ALM / Liquidity / IRRBB</div>
-          <div class="expertise-item en-content">Business Continuity (ISO 22301)</div>
-          <div class="expertise-item en-content">AI Governance · SGRIA</div>
-          <div class="expertise-item en-content">LDA · Monte Carlo · VaR Models</div>
-          <div class="expertise-item en-content">GPT Agents · Standalone Dashboards</div>
-          <div class="expertise-item en-content">Latam Regulation (SIPEN, SBS, CMF)</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<footer><div class="wrap"><span>FinRisk IA Solutions · Prime Consulting International LLC · Miami, FL</span><span>Riesgo. Gobierno. Continuidad. Cumplimiento.</span></div></footer>
 
-<!-- CONTACTO -->
-<section id="contacto" class="contact-bg">
-  <div class="section-inner">
-    <div class="section-header">
-      <div class="section-label es-content">Consulta Ejecutiva</div>
-      <div class="section-label en-content">Executive Consultation</div>
-      <h2 class="section-title es-content">Agendemos una conversación</h2>
-      <h2 class="section-title en-content">Let's schedule a conversation</h2>
-      <div class="divider"></div>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <h3 class="es-content">¿Listo para transformar la gestión de riesgo de su institución con IA?</h3>
-        <h3 class="en-content">Ready to transform your institution's risk management with AI?</h3>
-        <p class="es-content">Conversemos sobre los desafíos específicos de su equipo de riesgo. Identificamos en la primera sesión qué solución genera mayor impacto en el menor tiempo.</p>
-        <p class="en-content">Let's discuss your risk team's specific challenges. In the first session we identify which solution generates the greatest impact in the shortest time.</p>
-        <div class="contact-detail">
-          <span>✉</span>
-          <div><strong>informes@primeconsulting-int.com</strong></div>
-        </div>
-        <div class="contact-detail">
-          <span>✆</span>
-          <div><strong>(1) 786-605-0670</strong></div>
-        </div>
-        <div class="contact-detail">
-          <span>⬡</span>
-          <div><strong>algerisk.org</strong></div>
-        </div>
-        <div style="margin-top:1.5rem;padding:1rem;background:var(--white);border:1px solid var(--border);border-radius:6px;border-left:3px solid var(--gold)">
-          <div style="font-size:12px;font-weight:500;color:var(--navy);margin-bottom:.3rem">
-            <span class="es-content">Tiempo de respuesta</span>
-            <span class="en-content">Response time</span>
-          </div>
-          <div style="font-size:13px;color:var(--muted)">
-            <span class="es-content">Respuesta en menos de 24 horas hábiles. Primera consulta sin costo.</span>
-            <span class="en-content">Response within 24 business hours. First consultation at no cost.</span>
-          </div>
-        </div>
-      </div>
-      <form class="contact-form" id="consulta-form" name="consulta-finrisk" method="POST" data-netlify="true" netlify-honeypot="cf-empresa" onsubmit="return submitForm(event)">
-        <input type="hidden" name="form-name" value="consulta-finrisk"/>
-        <p style="display:none">
-          <label>No llenar: <input name="cf-empresa"/></label>
-        </p>
-        <div class="form-group">
-          <label class="es-content">Nombre y Cargo</label>
-          <label class="en-content">Name and Title</label>
-          <input type="text" id="cf-name" name="nombre" placeholder="Ej. Juan Pérez — CRO"/>
-        </div>
-        <div class="form-group">
-          <label>Email</label>
-          <input type="email" id="cf-email" name="email" placeholder="correo@banco.com"/>
-        </div>
-        <div class="form-group">
-          <label class="es-content">Institución</label>
-          <label class="en-content">Institution</label>
-          <input type="text" id="cf-inst" name="institucion" placeholder="Banco / AFP / Aseguradora"/>
-        </div>
-        <div class="form-group">
-          <label class="es-content">Área de Interés</label>
-          <label class="en-content">Area of Interest</label>
-          <select id="cf-area" name="area_interes">
-            <option value="">
-              -- Seleccionar / Select --
-            </option>
-            <option value="agentes">Agentes IA de Riesgo / Risk AI Agents</option>
-            <option value="dashboards">Dashboards Analíticos / Analytical Dashboards</option>
-            <option value="talleres">Talleres & Capacitación / Training & Workshops</option>
-            <option value="gobernanza">Gobernanza IA / AI Governance</option>
-            <option value="icaap">ICAAP · RAF · Capital</option>
-            <option value="alm">ALM · Liquidez / Liquidity</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="es-content">Mensaje</label>
-          <label class="en-content">Message</label>
-          <textarea id="cf-msg" name="mensaje" placeholder="Describa brevemente su necesidad o desafío..."></textarea>
-        </div>
-        <button class="form-submit" type="submit">
-          <span class="es-content">Enviar Solicitud</span>
-          <span class="en-content">Send Request</span>
-        </button>
-        <div class="form-note" id="form-status"></div>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div>
-        <div class="footer-brand-name">Prime Consulting International LLC</div>
-        <div class="footer-brand-line">FinRisk IA Solutions — Inteligencia artificial aplicada al riesgo que importa.</div>
-        <div class="footer-brand-desc">
-          <span class="es-content">Firma especializada en diseño e implementación de soluciones de IA para gestión del riesgo operacional en entidades financieras latinoamericanas. Miami, FL.</span>
-          <span class="en-content">Firm specialized in designing and implementing AI solutions for operational risk management in Latin American financial institutions. Miami, FL.</span>
-        </div>
-      </div>
-      <div class="footer-col">
-        <h4 class="es-content">Servicios</h4>
-        <h4 class="en-content">Services</h4>
-        <ul>
-          <li><a href="#servicios">Agentes IA de Riesgo</a></li>
-          <li><a href="#servicios">Dashboards Analíticos</a></li>
-          <li><a href="#servicios">Talleres y Capacitación</a></li>
-          <li><a href="#servicios">Gobernanza IA</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4 class="es-content">Contacto</h4>
-        <h4 class="en-content">Contact</h4>
-        <ul>
-          <li><a href="mailto:informes@primeconsulting-int.com">informes@primeconsulting-int.com</a></li>
-          <li><a href="tel:+17866050670">(1) 786-605-0670</a></li>
-          <li><a href="https://algerisk.org" target="_blank">algerisk.org</a></li>
-          <li><a href="#contacto">Agendar Consulta</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2025 Prime Consulting International LLC · FinRisk IA Solutions · Miami, FL</span>
-      <div class="footer-bottom-right">
-        <span>Risk. Governance. Continuity. Compliance.</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- CHATBOT FAB -->
-<div class="chat-fab">
-  <div class="chat-window" id="chatWindow">
-    <div class="chat-head">
-      <div>
-        <div class="chat-head-title">FinRisk IA · Asistente</div>
-        <div class="chat-head-sub">Prime Consulting International LLC</div>
-      </div>
-      <button class="chat-close" onclick="toggleChat()">✕</button>
-    </div>
-    <div class="chat-messages" id="chatMessages">
-      <div class="msg bot">Hola, soy el asistente de FinRisk IA Solutions. ¿En qué puedo ayudarle? Puedo orientarle sobre nuestros servicios de IA para gestión del riesgo operacional, metodología o casos de uso específicos.</div>
-    </div>
-    <div class="chat-thinking" id="chatThinking" style="display:none">Analizando su consulta...</div>
-    <div class="chat-input-row">
-      <input class="chat-input" id="chatInput" placeholder="Escriba su consulta..." onkeydown="if(event.key==='Enter')sendChat()"/>
-      <button class="chat-send" onclick="sendChat()">→</button>
-    </div>
-  </div>
-  <button class="chat-btn" onclick="toggleChat()" title="Asistente FinRisk IA">💬</button>
+<button class="chat-btn" id="chatBtn" aria-label="Abrir asistente FinRisk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+<div class="chat-window" id="chatWindow" role="dialog" aria-label="Asistente FinRisk IA">
+  <div class="chat-head"><div><b>FinRisk IA · Asistente</b><small>Prime Consulting International LLC</small></div><button class="chat-close" id="chatClose" aria-label="Cerrar">✕</button></div>
+  <div class="chat-messages" id="chatMessages"><div class="msg bot">Hola, soy el asistente de FinRisk IA Solutions. ¿En qué puedo ayudarle? Puedo orientarle sobre nuestras soluciones de IA para la gestión de riesgos.</div></div>
+  <div class="chat-thinking" id="chatThinking">Analizando su consulta...</div>
+  <div class="chat-input-row"><input class="chat-input" id="chatInput" placeholder="Escriba su consulta..." aria-label="Su consulta"><button class="chat-send" id="chatSend" aria-label="Enviar">→</button></div>
 </div>
 
 <script>
-const DIFF_DATA_ES = [
-  ["Especialización sectorial","IA horizontal, sin profundidad regulatoria financiera.","100% foco en riesgo financiero: Basel, COSO, ISO, reguladores Latam."],
-  ["Entregables regulatorios","Solo tecnología. Documentación regulatoria = responsabilidad del cliente.","Paquetes completos: agente + manuales + pruebas + informe de cierre + gobernanza."],
-  ["Autonomía tecnológica","Alta dependencia de plataformas cloud externas.","Herramientas standalone sin backend — operan en intranet bancaria."],
-  ["Perfil del consultor","Data scientists sin experiencia en riesgo bancario regulado.","Doble perfil: experto riesgo operacional bancario + diseño e implementación IA."],
-  ["Cobertura regional","Marcos globales. Sin conocimiento de reguladores locales.","Experiencia directa con SIPEN, SBS, CMF, SFC, BCP y otros reguladores Latam."],
-  ["Velocidad de entrega","Proyectos de 6–12 meses. Valor visible tarde.","Módulos de 4–8 semanas. Valor demostrable desde el primer entregable."],
-];
-const DIFF_DATA_EN = [
-  ["Sector specialization","Horizontal AI, no financial regulatory depth.","100% focus on financial risk: Basel, COSO, ISO, Latam regulators."],
-  ["Regulatory deliverables","Technology only. Regulatory documentation = client's responsibility.","Full packages: agent + manuals + testing + closure report + governance."],
-  ["Technology autonomy","High dependency on external cloud platforms.","Standalone tools without backend — operate on banking intranet."],
-  ["Consultant profile","Data scientists without regulated banking risk experience.","Dual profile: banking operational risk expert + AI design & implementation."],
-  ["Regional coverage","Global frameworks. No knowledge of local regulators.","Direct experience with SIPEN, SBS, CMF, SFC, BCP, and other Latam regulators."],
-  ["Delivery speed","Projects of 6–12 months. Value visible late.","4–8 week modules. Demonstrable value from the first deliverable."],
-];
-
-function buildDiffTable(){
-  const isEn = document.body.classList.contains('lang-en');
-  const data = isEn ? DIFF_DATA_EN : DIFF_DATA_ES;
-  const tbody = document.getElementById('diff-tbody');
-  tbody.innerHTML = data.map(([crit,gen,ours])=>`
-    <tr>
-      <td style="background:rgba(255,255,255,.03);padding:.85rem 1rem;font-size:12px;font-weight:500;color:rgba(255,255,255,.6);border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top">${crit}</td>
-      <td style="background:rgba(255,255,255,.02);padding:.85rem 1rem;font-size:12px;color:rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;line-height:1.5">${gen}</td>
-      <td style="background:rgba(26,126,212,.06);padding:.85rem 1rem;font-size:12px;color:rgba(255,255,255,.8);font-weight:500;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;line-height:1.5">${ours}</td>
-    </tr>`).join('');
-}
-buildDiffTable();
-
-let lang = 'es';
-function toggleLang(){
-  lang = lang==='es'?'en':'es';
-  document.body.classList.toggle('lang-en', lang==='en');
-  buildDiffTable();
-}
-
-function goToSection(id){
-  document.getElementById(id).scrollIntoView({behavior:'smooth'});
-}
-
-function submitForm(event){
-  event.preventDefault();
-  const form=document.getElementById('consulta-form');
-  const status=document.getElementById('form-status');
-  const name=document.getElementById('cf-name').value;
-  const email=document.getElementById('cf-email').value;
-  if(!name||!email){
-    status.textContent='Por favor complete nombre y email.';
-    status.style.color='';
-    return false;
-  }
-  const btn=form.querySelector('.form-submit');
-  btn.disabled=true;
-  status.textContent='Enviando...';
-  status.style.color='';
-  fetch('/',{
-    method:'POST',
-    headers:{'Content-Type':'application/x-www-form-urlencoded'},
-    body:new URLSearchParams(new FormData(form)).toString()
-  }).then(res=>{
-    if(!res.ok)throw new Error('status '+res.status);
-    status.textContent='✓ Solicitud enviada. Le contactaremos en menos de 24 horas hábiles.';
-    status.style.color='#166534';
-    form.reset();
-  }).catch(()=>{
-    status.textContent='No se pudo enviar. Por favor escríbanos directamente a informes@primeconsulting-int.com';
-    status.style.color='#b91c1c';
-  }).finally(()=>{btn.disabled=false;});
-  return false;
-}
-
-let chatOpen=false;
-function toggleChat(){
-  chatOpen=!chatOpen;
-  document.getElementById('chatWindow').classList.toggle('open',chatOpen);
-}
-
-const CHAT_CONTEXT=`Eres el asistente virtual de FinRisk IA Solutions, línea especializada de Prime Consulting International LLC (Miami, FL). CEO: Yuri Vladimir Luna Coavoy. 
-
-Servicios: (1) Diseño de Agentes IA de Riesgo — GPT Agents para riesgo operacional, BCM, compliance; (2) Dashboards e Inteligencia de Riesgo — RCSA, ORMON, ICAAP, SGRIA standalone; (3) Talleres y Capacitación Especializada; (4) Gobernanza IA & Cumplimiento Regulatorio.
-
-Marcos: Basel II/III, COSO ERM 2017, ISO 31000, ISO 22301, SIPEN, SBS, CMF, SFC, BCP Paraguay, ASOBANCARIA.
-
-Propuesta de valor: IA especializada en riesgo financiero + entregables regulatorios completos + herramientas standalone sin dependencias externas + doble perfil riesgo bancario + IA + cobertura Latam nativa + entrega en 4-8 semanas.
-
-Contacto: informes@primeconsulting-int.com | (1) 786-605-0670.
-
-Tagline: "Inteligencia artificial aplicada al riesgo que importa."
-
-Responde en el idioma del usuario. Sé conciso, profesional y orientado al cliente financiero (CRO, gerente de riesgo). No inventes proyectos ni clientes. Máximo 3 párrafos cortos. Responde SIEMPRE en texto plano: no uses Markdown (nada de #, **, guiones de lista ni numeración tipo "1."), ya que el chat solo muestra texto sin formato. Si necesitas enumerar puntos, sepáralos con punto y coma o en oraciones cortas seguidas.`;
+{
+const colors=['#1E8A5A','#7FB069','#D49A2A','#E07B39','#C0392B'];
+const counts=[[0,1,0,0,0],[2,4,1,0,0],[3,7,5,2,0],[1,6,9,4,1],[0,2,5,3,2]];
+const heat=document.getElementById('heat');let h='';
+for(let r=4;r>=0;r--)for(let c=0;c<5;c++){const lvl=Math.min(4,Math.floor((r+c)/2));const n=counts[r][c];h+=`<div style="background:${colors[lvl]};opacity:${n?1:.35}">${n||''}</div>`}
+heat.innerHTML=h;
 
 const CHAT_API_URL='/.netlify/functions/anthropic-proxy';
 const CHAT_MODEL='claude-haiku-4-5-20251001';
-const CHAT_UNAVAILABLE='En este momento el asistente no esta disponible. Por favor contactenos directamente: informes@primeconsulting-int.com';
+const CHAT_UNAVAILABLE='En este momento el asistente no está disponible. Por favor escríbanos a informes@primeconsulting-int.com';
+const CHAT_CONTEXT=`Eres el asistente virtual de FinRisk IA Solutions, línea de soluciones de inteligencia artificial de Prime Consulting International LLC (Miami, FL). CEO: Yuri Vladimir Luna Coavoy.
+
+Soluciones: (1) Agentes de IA para riesgo operacional, continuidad y cumplimiento; (2) Tableros de inteligencia de riesgo: Dashboard GIR, RCSA, TPRM, ICAAP, ALM, KRI; (3) Gobierno de IA y cumplimiento, alineado con ISO/IEC 42001, ISO/IEC 23894 y NIST AI RMF; (4) Formación y talleres.
+
+Principio: la IA propone, las personas deciden. Herramientas que pueden operar en la intranet de la entidad. Entregables con manuales, pruebas documentadas e informe de cierre. Módulos de 4 a 8 semanas. Metodología: diagnóstico, diseño, implementación y transferencia.
+
+Contacto: informes@primeconsulting-int.com | +1 786 605 0670. Para agendar una demo, invita a usar el formulario de la página.
+
+Responde en el idioma del usuario. Sé conciso, profesional y orientado al cliente financiero. No inventes proyectos, clientes ni cifras. Máximo 3 párrafos cortos, en texto plano, sin Markdown.`;
 const chatHistory=[];
-
-function escapeHtml(text){
-  return text.replace(/[&<>"']/g,(char)=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[char]));
-}
-
-function appendChatMessage(type,text){
-  const msgs=document.getElementById('chatMessages');
-  msgs.insertAdjacentHTML('beforeend',`<div class="msg ${type}">${escapeHtml(text)}</div>`);
-  msgs.scrollTop=msgs.scrollHeight;
-}
-
-async function sendChat(){
-  const input=document.getElementById('chatInput');
-  const msg=input.value.trim();
-  if(!msg)return;
-  input.value='';
-  appendChatMessage('user',msg);
-  chatHistory.push({role:'user',content:msg});
-  document.getElementById('chatThinking').style.display='block';
+const win=document.getElementById('chatWindow'),msgs=document.getElementById('chatMessages'),inp=document.getElementById('chatInput'),think=document.getElementById('chatThinking');
+const add=(type,text)=>{const d=document.createElement('div');d.className='msg '+type;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight};
+document.getElementById('chatBtn').addEventListener('click',()=>{win.classList.toggle('open');if(win.classList.contains('open'))inp.focus()});
+document.getElementById('chatClose').addEventListener('click',()=>win.classList.remove('open'));
+async function send(){
+  const m=inp.value.trim();if(!m)return;inp.value='';add('user',m);chatHistory.push({role:'user',content:m});think.style.display='block';
   try{
-    const r=await fetch(CHAT_API_URL,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({model:CHAT_MODEL,max_tokens:600,system:CHAT_CONTEXT,messages:chatHistory})
-    });
-    const d=await r.json();
-    const reply=(r.ok&&d.content&&d.content[0]&&d.content[0].text)?d.content[0].text:CHAT_UNAVAILABLE;
-    chatHistory.push({role:'assistant',content:reply});
-    document.getElementById('chatThinking').style.display='none';
-    appendChatMessage('bot',reply);
-  }catch(e){
-    document.getElementById('chatThinking').style.display='none';
-    appendChatMessage('bot',CHAT_UNAVAILABLE);
-  }
+    const r=await fetch(CHAT_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:CHAT_MODEL,max_tokens:600,system:CHAT_CONTEXT,messages:chatHistory})});
+    const d=await r.json();const reply=(r.ok&&d.content&&d.content[0]&&d.content[0].text)?d.content[0].text:CHAT_UNAVAILABLE;
+    chatHistory.push({role:'assistant',content:reply});add('bot',reply);
+  }catch(err){add('bot',CHAT_UNAVAILABLE)}
+  think.style.display='none';
 }
+document.getElementById('chatSend').addEventListener('click',send);
+inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')send()});
 
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
-},{threshold:.12});
-document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+const form=document.getElementById('consulta-form');
+form.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const body=new URLSearchParams(new FormData(form)).toString();
+  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body})}catch(err){}
+  document.getElementById('ok').style.display='block';form.querySelector('button[type=submit]').disabled=true;
+});
+}
 </script>
 </body>
 </html>
